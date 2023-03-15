@@ -28,25 +28,24 @@ University\\Email address: ahasan3@ncsu.edu (A. Hasan)}
 \begin{columns}
 \column{0.33}
 \block{Introduction}{
-	The United States High Performance Research Reactor (USHPRR) program is
-	pursuing a conversion from highly enriched uranium (HEU) in high power
-	research reactors to low enriched uranium (LEU). This effort originates
+	The United States High-Performance Research Reactor (USHPRR) program is
+	pursuing a conversion from highly enriched uranium (HEU) in high-power
+	research reactors to low-enriched uranium (LEU). This effort originates
 	from the necessity to move away from weapon-grade nuclear material and
 	minimize potential threats. To  achieve this feat, a new fuel with
 	increased uranium density is required to offset the reduction in
 	enrichment \cite{wilson2020}.
 
-	High performance research reactors need fuel that can operate at low
-	temperature and provide high fission density at high specific power.
+	High-performance research reactors need fuel that can operate at low
+	temperatures and provide high fission density at high specific power.
 	Only a few fuel phases, such as $\gamma$U-Mo alloys, have the required
 	combination of high uranium density and stable behavior at high burnup
-	\cite{meyer2014}.
-	As a result, $\gamma$U-Mo has been chosen by the USHPRR program as the
-	fuel for conversion.
-	In the current work, the diffusion coefficients of U, Mo, and Xe in the
-	U-Mo grain boundary are computed. The results are going to inform
-	engineering scale models and help understand the microstructure
-	evolution of the fuel.
+	\cite{meyer2014}. As a result, $\gamma$U-Mo has been chosen by the
+	USHPRR program as the fuel to be used for conversion. In the current
+	work, the diffusion coefficients of U, Mo, and Xe in the U-Mo grain
+	boundary are computed. The results will inform engineering and
+	mesoscale models and provide insight into the microstructural evolution
+	of the fuel.
 }
 \block{Methodology}{
 	An angular dependent potential is used to perform molecular dynamics
@@ -56,12 +55,13 @@ University\\Email address: ahasan3@ncsu.edu (A. Hasan)}
 	temperatures, from 600 K to 1200 K with an increment of 100 K.
 
 	Grain boundaries are determined using the distribution of the squared
-	displacements of the atoms. This distribution is multimodal. The first
-	mode represents vibration of atoms about lattice positions. The other
-	modes depict the displacement of atoms from the lattice position. A
-	cutoff of 3 \AA$^2$ is used to determine which atoms comprise the grain
-	boundaries. Einstein relation is then used to calculate diffusivity
-	from mean squared displacements of the identified atoms.
+	displacements of the atoms. This distribution is multimodal, with the
+	first mode representing the vibration of atoms about their lattice
+	positions along the grain boundary. The other modes depict the
+	displacement of atoms from the lattice position. A cutoff of 3 \AA$^2$
+	is used to determine which atoms comprise the grain boundaries.
+	Einstein relation is then used to calculate diffusivity from mean
+	squared displacements of the identified atoms.
 
 	\begin{tikzfigure}[Histogram of squared displacements of atoms in a
 		U-10Mo simulation at 1200 K. The bars on the domain $0 \leq r^2
@@ -126,7 +126,7 @@ University\\Email address: ahasan3@ncsu.edu (A. Hasan)}
 
 	The Arrhenius diagram (Figure \ref{fig:2reg}) of orientation-averaged
 	total diffusivities shows two linear diffusion regimes. High
-	temperature might accelerate diffusion by creating a new mode for
+	temperatures may accelerate diffusion by creating new modes for
 	diffusion. In a few specific grain boundaries, diffusion tunnels, which
 	widen with temperature, are observed. Figure \ref{fig:cs} exhibits
 	vertical diffusion tunnels in a symmetric tilt \{190\} grain boundary
