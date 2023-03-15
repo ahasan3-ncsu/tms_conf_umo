@@ -1,0 +1,166 @@
+\documentclass[25pt, a0paper, portrait]{tikzposter}
+\geometry{paperwidth=48in,paperheight=36in}
+\usepackage{booktabs, caption}
+
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{ref.bib}
+
+\makeatletter
+\setlength{\TP@visibletextwidth}{\textwidth-2\TP@innermargin}
+\setlength{\TP@visibletextheight}{\textheight-2\TP@innermargin}
+\makeatother
+
+\setlength{\tabcolsep}{42pt}
+
+\title{\parbox{\linewidth}{\begin{center}Calculation of grain boundary
+diffusion coefficients in $\gamma$U-Mo using atomistic
+simulations\end{center}}}
+
+\author{ATM Jahid Hasan, and Benjamin Beeler}
+\institute{Department of Nuclear Engineering, North Carolina State
+University\\Email address: ahasan3@ncsu.edu (A. Hasan)}
+
+\usetheme{Default}
+
+\begin{document}
+\maketitle[width=0.875\textwidth]
+
+\begin{columns}
+\column{0.33}
+\block{Introduction}{
+	The United States High Performance Research Reactor (USHPRR) program is
+	pursuing a conversion from highly enriched uranium (HEU) in high power
+	research reactors to low enriched uranium (LEU). This effort originates
+	from the necessity to move away from weapon-grade nuclear material and
+	minimize potential threats. To  achieve this feat, a new fuel with
+	increased uranium density is required to offset the reduction in
+	enrichment \cite{wilson2020}.
+
+	High performance research reactors need fuel that can operate at low
+	temperature and provide high fission density at high specific power.
+	Only a few fuel phases, such as $\gamma$U-Mo alloys, have the required
+	combination of high uranium density and stable behavior at high burnup
+	\cite{meyer2014}.
+	As a result, $\gamma$U-Mo has been chosen by the USHPRR program as the
+	fuel for conversion.
+	In the current work, the diffusion coefficients of U, Mo, and Xe in the
+	U-Mo grain boundary are computed. The results are going to inform
+	engineering scale models and help understand the microstructure
+	evolution of the fuel.
+}
+\block{Methodology}{
+	An angular dependent potential is used to perform molecular dynamics
+	simulation of six symmetric tilt, four asymmetric tilt, and two twist
+	grain boundaries. Three compositions: U-7Mo, U-10Mo, and U-12Mo are
+	considered. Grain boundaries are investigated over a range of
+	temperatures, from 600 K to 1200 K with an increment of 100 K.
+
+	Grain boundaries are determined using the distribution of the squared
+	displacements of the atoms. This distribution is multimodal. The first
+	mode represents vibration of atoms about lattice positions. The other
+	modes depict the displacement of atoms from the lattice position. A
+	cutoff of 3 \AA$^2$ is used to determine which atoms comprise the grain
+	boundaries. Einstein relation is then used to calculate diffusivity
+	from mean squared displacements of the identified atoms.
+
+	\begin{tikzfigure}[Histogram of squared displacements of atoms in a
+		U-10Mo simulation at 1200 K. The bars on the domain $0 \leq r^2
+		\leq 2$ are curtailed to make the smaller modes visible.]
+		\includegraphics[width=0.25\textwidth]{images/histogram.pdf}
+		\label{fig:hist}
+	\end{tikzfigure}
+}
+
+\column{0.33}
+\block{Results and Analysis}{
+	It is observed that the size of the grain boundary is dependent on
+	temperature. The number of atoms forming the grain boundary increases
+	exponentially in the examined temperature region.
+
+	\begin{tikzfigure}[Number of grain boundary atoms as a function of
+		temperature for symmetric tilt \{120\} in U-10Mo.]
+		\includegraphics[width=0.17\textwidth]{images/atomsVsT.pdf}
+		\label{fig:atomVsT}
+	\end{tikzfigure}
+
+	The grain boundary diffusivities of U, Mo, and Xe are computed in
+	$\gamma$U-Mo grain boundaries. Figure \ref{fig:all} displays the grain
+	boundary diffusivities of U, Mo, and Xe along with self-diffusivities
+	of U and Mo, and intrinsic diffusivity of Xe in $\gamma$U-10Mo. A few
+	pointwise comparisons are also included in Table \ref{tab:enhance}.
+
+	\begin{tikzfigure}[Orientation-averaged U, Mo, and Xe GB diffusivities
+		in U-10Mo with literature data. S represents the U and Mo self
+		diffusivity in U-9Mo from Smirnova et al. \cite{smirnova2015}.
+		P represents the intrinsic diffusivity of Xe in U-10Mo at a
+		fission rate density of $5 \times 10^{18}$ fiss/m$^3$/s from
+		Park et al. \cite{park2023}.]
+		\includegraphics[width=0.22\textwidth]{images/comparison4.pdf}
+		\label{fig:all}
+	\end{tikzfigure}
+}
+
+\column{0.33}
+\block{}{
+	\begin{center}
+	\captionof{table}{Ratio of grain boundary diffusivity and
+	self/intrinsic diffusivity.}
+	\label{tab:enhance}
+	\begin{tabular}{lllllll}
+	\toprule
+	Temp.   & $D^U_{gb}/D^U_{self}$
+	        & $D^{Mo}_{gb}/D^{Mo}_{self}$
+	        & $D^{Xe}_{gb}/D^{Xe}_{intr}$ \\
+	\midrule
+	600 K  & 2.76 $\times 10^8$ & 8.30 $\times 10^{10}$
+	       & 1.01 $\times 10^{15}$ \\
+	800 K  & 2.85 $\times 10^5$ & 2.38 $\times 10^7$
+	       & 9.62 $\times 10^{10}$ \\
+	1000 K & 7.33 $\times 10^3$ & 2.34 $\times 10^5$
+	       & 6.85 $\times 10^8$  \\
+	1200 K & 1.00 $\times 10^3$ & 1.96 $\times 10^4$
+	       & 9.85 $\times 10^7$  \\
+	\bottomrule
+	\end{tabular}
+	\end{center}
+
+	The Arrhenius diagram (Figure \ref{fig:2reg}) of orientation-averaged
+	total diffusivities shows two linear diffusion regimes. High
+	temperature might accelerate diffusion by creating a new mode for
+	diffusion. In a few specific grain boundaries, diffusion tunnels, which
+	widen with temperature, are observed. Figure \ref{fig:cs} exhibits
+	vertical diffusion tunnels in a symmetric tilt \{190\} grain boundary
+	at 1100 K.
+
+	\begin{center}
+	\begin{minipage}{0.5\linewidth}
+		\centering
+		\begin{tikzfigure}[Arrhenius fits to two diffusion regimes.]
+		\label{fig:2reg}
+		\includegraphics[trim={0 0.5cm 0 0.3cm}, clip,
+		width=\textwidth]{images/2reg.pdf}
+		\end{tikzfigure}%
+	\end{minipage}\hfill
+	\begin{minipage}{0.5\linewidth}
+		\centering
+		\begin{tikzfigure}[Cross-section of symmetric tilt \{190\}
+			grain boundary.]
+		\label{fig:cs}
+		\includegraphics[trim={0 -0.9cm 0 0},
+		clip,width=0.75\textwidth]{images/190at1100cs.png}
+		\end{tikzfigure}%
+	\end{minipage}
+	\end{center}
+}
+\block{Conclusion}{
+	In this study, grain boundary diffusivities of U, Mo, and Xe in U-Mo
+	are computed as a function of temperature and for various compositions.
+}
+\block{References}{
+	%\bibliographystyle{unsrt}
+	%\bibliography{ref.bib}
+	\printbibliography[heading=none]
+}
+\end{columns}
+
+\end{document}
