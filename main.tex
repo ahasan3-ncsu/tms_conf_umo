@@ -1,7 +1,7 @@
 \documentclass[25pt, a0paper, portrait]{tikzposter}
 \tikzposterlatexaffectionproofoff
 \geometry{paperwidth=48in,paperheight=36in}
-\usepackage{booktabs, caption, xcolor, wrapfig}
+\usepackage{booktabs, caption, xcolor}
 
 \usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
 \addbibresource{ref.bib}
@@ -23,10 +23,10 @@ simulations\end{center}}}
 $^b$Idaho National Laboratory, Idaho Falls, ID 83415\\
 Email address: ahasan3@ncsu.edu (A. Hasan)}
 
-\usetheme{Simple}
-\definecolor{simplered}{HTML}{AE0D45}
-\colorlet{titlefgcolor}{simplered}
-\colorlet{titlebgcolor}{white}
+\usetheme{Default}
+%\definecolor{simplered}{HTML}{AE0D45}
+%\colorlet{titlefgcolor}{simplered}
+%\colorlet{titlebgcolor}{white}
 
 \begin{document}
 \maketitle[width=0.55\textwidth]
@@ -111,20 +111,43 @@ Email address: ahasan3@ncsu.edu (A. Hasan)}
 \column{0.33}
 \block{Results and Analysis}{
 	It is observed that the size of the grain boundary is dependent on
-	temperature. The number of atoms forming the grain boundary increases
-	exponentially in the examined temperature region.
+	temperature. The number of atoms forming a grain boundary increases
+	exponentially with temperature in the examined domain. Figure
+	\ref{fig:atomVsT} shows this trend for the symmetric tilt \{120\} grain
+	boundary.
 
-	\begin{tikzfigure}[Number of grain boundary atoms as a function of
-		temperature for symmetric tilt \{120\} in U-10Mo.]
-		\includegraphics[width=0.19\textwidth]{images/atomsVsT.pdf}
+	\begin{center}
+	\begin{minipage}{0.5\linewidth}
+		\centering
+		\begin{tikzfigure}[Number of grain boundary atoms as a function
+			of temperature for symmetric tilt \{120\} in
+			$\gamma$U-10Mo.]
 		\label{fig:atomVsT}
-	\end{tikzfigure}
+		\includegraphics[trim={0 0 0 -1.4cm}, clip,
+		height=13cm]{images/atomsVsT.pdf}
+		\end{tikzfigure}%
+	\end{minipage}\hfill
+	\begin{minipage}{0.5\linewidth}
+		\centering
+		\begin{tikzfigure}[Diffusivities for U, Mo, and Xe with respect
+			to misorientation angle for $\gamma$U-10Mo at 800 K.]
+		\label{fig:DvsTilt}
+		\includegraphics[trim={0 0 0 0}, clip,
+		height=13cm]{images/DvsTilt_10mo_2.pdf}
+		\end{tikzfigure}%
+	\end{minipage}
+	\end{center}
 
 	The grain boundary diffusivities of U, Mo, and Xe are computed in
-	$\gamma$U-Mo grain boundaries. Figure \ref{fig:all} displays the grain
-	boundary diffusivities of U, Mo, and Xe along with self-diffusivities
-	of U and Mo, and intrinsic diffusivity of Xe in $\gamma$U-10Mo. A few
-	pointwise comparisons are also included in Table \ref{tab:enhance}.
+	$\gamma$U-Mo grain boundaries. The diffusivities in a specific grain
+	boundary orientation at a fixed temperature and composition generally
+	follow the inequality $D_{gb}^U > D_{gb}^{Mo} > D_{gb}^{Xe}$. Figure
+	\ref{fig:DvsTilt} exhibits the variation in diffusivity due to the
+	misorientation angle for $\gamma$U-10Mo at 800 K. Figure \ref{fig:all}
+	displays the orientation-averaged grain boundary diffusivities of U,
+	Mo, and Xe, along with self-diffusivities of U and Mo and intrinsic
+	diffusivity of Xe in $\gamma$U-10Mo. A few pointwise comparisons are
+	also included in Table \ref{tab:enhance}.
 
 	\begin{tikzfigure}[Orientation-averaged U, Mo, and Xe GB diffusivities
 		in U-10Mo with literature data. S represents the U and Mo self
