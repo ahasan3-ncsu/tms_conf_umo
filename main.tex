@@ -1,6 +1,7 @@
 \documentclass[25pt, a0paper, portrait]{tikzposter}
+\tikzposterlatexaffectionproofoff
 \geometry{paperwidth=48in,paperheight=36in}
-\usepackage{booktabs, caption}
+\usepackage{booktabs, caption, xcolor, wrapfig}
 
 \usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
 \addbibresource{ref.bib}
@@ -11,19 +12,29 @@
 \makeatother
 
 \setlength{\tabcolsep}{42pt}
+%\setlength{\abovecaptionskip}{15pt plus 3pt minus 2pt}
 
 \title{\parbox{\linewidth}{\begin{center}Calculation of grain boundary
-diffusion coefficients in $\gamma$U-Mo using atomistic
+diffusion coefficients\\in $\gamma$U-Mo using atomistic
 simulations\end{center}}}
 
-\author{ATM Jahid Hasan, and Benjamin Beeler}
-\institute{Department of Nuclear Engineering, North Carolina State
-University\\Email address: ahasan3@ncsu.edu (A. Hasan)}
+\author{ATM Jahid Hasan$^a$, and Benjamin Beeler$^{a,b}$}
+\institute{$^a$North Carolina State University, Raleigh, NC 27695\\
+$^b$Idaho National Laboratory, Idaho Falls, ID 83415\\
+Email address: ahasan3@ncsu.edu (A. Hasan)}
 
-\usetheme{Default}
+\usetheme{Simple}
+\definecolor{simplered}{HTML}{AE0D45}
+\colorlet{titlefgcolor}{simplered}
+\colorlet{titlebgcolor}{white}
 
 \begin{document}
-\maketitle[width=0.875\textwidth]
+\maketitle[width=0.55\textwidth]
+
+\node[anchor=west] at (TP@title.west)
+{\includegraphics[width=20cm]{images/ncstate.eps}};
+\node[anchor=east] at (TP@title.east)
+{\includegraphics[width=15cm]{images/qr.png}};
 
 \begin{columns}
 \column{0.33}
@@ -31,28 +42,55 @@ University\\Email address: ahasan3@ncsu.edu (A. Hasan)}
 	The United States High-Performance Research Reactor (USHPRR) program is
 	pursuing a conversion from highly enriched uranium (HEU) in high-power
 	research reactors to low-enriched uranium (LEU). This effort originates
-	from the necessity to move away from weapon-grade nuclear material and
+	from the necessity to move away from weapons-grade nuclear material and
 	minimize potential threats. To  achieve this feat, a new fuel with
 	increased uranium density is required to offset the reduction in
-	enrichment \cite{wilson2020}.
-
-	High-performance research reactors need fuel that can operate at low
+	enrichment \cite{wilson2020}. HPRRs need fuel that can operate at low
 	temperatures and provide high fission density at high specific power.
 	Only a few fuel phases, such as $\gamma$U-Mo alloys, have the required
 	combination of high uranium density and stable behavior at high burnup
 	\cite{meyer2014}. As a result, $\gamma$U-Mo has been chosen by the
 	USHPRR program as the fuel to be used for conversion. In the current
 	work, the diffusion coefficients of U, Mo, and Xe in the U-Mo grain
-	boundary are computed. The results will inform engineering and
-	mesoscale models and provide insight into the microstructural evolution
-	of the fuel.
+	boundary are computed. Diffusion coefficients in the grain boundaries
+	are necessary parameters for models of fission gas swelling, gas bubble
+	evolution, irradiation creep, and other phenomena that influence fuel
+	performance. The results will inform engineering and mesoscale models
+	and provide insight into the microstructural evolution of the fuel.
 }
 \block{Methodology}{
 	An angular dependent potential is used to perform molecular dynamics
 	simulation of six symmetric tilt, four asymmetric tilt, and two twist
 	grain boundaries. Three compositions: U-7Mo, U-10Mo, and U-12Mo are
 	considered. Grain boundaries are investigated over a range of
-	temperatures, from 600 K to 1200 K with an increment of 100 K.
+	temperatures, from 600 K to 1200 K with an increment of 100 K. Figure
+	\ref{fig:gb} displays a layer of U and Mo atoms perpendicular to the
+	grain boundary plane for symmetric tilt \{120\}. The red and blue
+	circles represent U and Mo atoms, respectively.
+
+	\begin{center}
+	\begin{minipage}{0.5\linewidth}
+		\centering
+		\begin{tikzfigure}[$\gamma$U-10Mo symmetric tilt \{120\} grain
+			boundary at initial configuration. The grain boundary
+			plane is horizontal and into the page.]
+		\label{fig:gb}
+		\includegraphics[trim={0 -0.5cm 0 -0.5cm}, clip,
+		width=0.9\textwidth]{images/gb.png}
+		\end{tikzfigure}
+	\end{minipage}\hfill
+	\begin{minipage}{0.5\linewidth}
+		\centering
+		\begin{tikzfigure}[Histogram of squared displacements of atoms
+			in a U-10Mo simulation at 1200 K. The bars on the
+			domain $0 \leq r^2 \leq 2$ are curtailed to make the
+			smaller modes visible.]
+		\includegraphics[trim={0 0.4cm 0 -0.2cm}, clip,
+		height=11cm]{images/histogram.pdf}
+		\label{fig:hist}
+		\end{tikzfigure}%
+	\end{minipage}
+	\end{center}
 
 	Grain boundaries are determined using the distribution of the squared
 	displacements of the atoms. This distribution is multimodal, with the
@@ -61,14 +99,13 @@ University\\Email address: ahasan3@ncsu.edu (A. Hasan)}
 	displacement of atoms from the lattice position. A cutoff of 3 \AA$^2$
 	is used to determine which atoms comprise the grain boundaries.
 	Einstein relation is then used to calculate diffusivity from mean
-	squared displacements of the identified atoms.
-
-	\begin{tikzfigure}[Histogram of squared displacements of atoms in a
-		U-10Mo simulation at 1200 K. The bars on the domain $0 \leq r^2
-		\leq 2$ are curtailed to make the smaller modes visible.]
-		\includegraphics[width=0.25\textwidth]{images/histogram.pdf}
-		\label{fig:hist}
-	\end{tikzfigure}
+	squared displacements (MSDs) of the identified atoms.
+	\begin{equation}
+		D_{GB} = \frac{1}{2\xi} \frac{d \langle r^2 \rangle_{GB}}{dt}
+	\end{equation}
+	where $\xi$ is the dimensionality of diffusion, and $\langle r^2
+	\rangle_{GB}$ is the MSD of the diffusing atoms in the grain boundary.
+	For grain boundary diffusion, $\xi = 2$.
 }
 
 \column{0.33}
@@ -79,7 +116,7 @@ University\\Email address: ahasan3@ncsu.edu (A. Hasan)}
 
 	\begin{tikzfigure}[Number of grain boundary atoms as a function of
 		temperature for symmetric tilt \{120\} in U-10Mo.]
-		\includegraphics[width=0.17\textwidth]{images/atomsVsT.pdf}
+		\includegraphics[width=0.19\textwidth]{images/atomsVsT.pdf}
 		\label{fig:atomVsT}
 	\end{tikzfigure}
 
@@ -95,7 +132,7 @@ University\\Email address: ahasan3@ncsu.edu (A. Hasan)}
 		P represents the intrinsic diffusivity of Xe in U-10Mo at a
 		fission rate density of $5 \times 10^{18}$ fiss/m$^3$/s from
 		Park et al. \cite{park2023}.]
-		\includegraphics[width=0.22\textwidth]{images/comparison4.pdf}
+		\includegraphics[width=0.20\textwidth]{images/comparison4.pdf}
 		\label{fig:all}
 	\end{tikzfigure}
 }
@@ -135,19 +172,20 @@ University\\Email address: ahasan3@ncsu.edu (A. Hasan)}
 	\begin{center}
 	\begin{minipage}{0.5\linewidth}
 		\centering
-		\begin{tikzfigure}[Arrhenius fits to two diffusion regimes.]
+		\begin{tikzfigure}[Arrhenius fits to high temperature (900-1200
+			K) and low temperature (600-800 K) regimes.]
 		\label{fig:2reg}
 		\includegraphics[trim={0 0.5cm 0 0.3cm}, clip,
-		width=\textwidth]{images/2reg.pdf}
+		height=13cm]{images/2reg.pdf}
 		\end{tikzfigure}%
 	\end{minipage}\hfill
 	\begin{minipage}{0.5\linewidth}
 		\centering
-		\begin{tikzfigure}[Cross-section of symmetric tilt \{190\}
-			grain boundary.]
+		\begin{tikzfigure}[Trajectories of atoms at the symmetric tilt
+			\{190\} grain boundary.]
 		\label{fig:cs}
-		\includegraphics[trim={0 -0.9cm 0 0},
-		clip,width=0.75\textwidth]{images/190at1100cs.png}
+		\includegraphics[trim={0 -0.9cm 0 0}, clip,
+		height=13cm]{images/190at1100cs.png}
 		\end{tikzfigure}%
 	\end{minipage}
 	\end{center}
